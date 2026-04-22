@@ -26,7 +26,8 @@ public class ConsoleView
             }
             else if (opcion == "2")
             {
-                Console.WriteLine("Agregando vehículo...");
+                Console.WriteLine("Por ahora no está disponible esta funcionalidad");
+                Console.ReadKey();           
             }
         }
         while (opcion != "3");
@@ -65,14 +66,14 @@ public class ConsoleView
     private static void ListarVehiculos()
     {
         LimpiarPantalla();
-        string[] columnas = { "Patente", "Vehículo", "Tipo", "Cap. Carga", "Km/l", "Año", "L.Extra", "Kms a recorrer" };
+        string[] columnas = { "Patente", "Vehículo", "Tipo", "CCarga", "Km/l", "KwhB", "Año", "L.Extra", "KmsRecorrer" };
         DibujarEncabezado(columnas);
         DibjuarDatos(columnas.Length);
         DibujarLinea();
         Console.Write("\n");
         Console.Write("\n");
         Console.WriteLine("Presione una tecla para calcular el total de consumos...");
-        Console.ReadLine();
+        Console.ReadKey();
         Dictionary<string, double> vehiculos = new Dictionary<string, double>();
         foreach (VehiculoViewModel vehiculo in _vehiculos)
         {
@@ -86,7 +87,7 @@ public class ConsoleView
         Console.Write("\n");
         Console.Write("\n");
         Console.WriteLine("Presione una tecla para salir...");
-        Console.ReadLine();
+        Console.ReadKey();
     }
     private static void DibujarEncabezado(params string[] columnas)
     {
@@ -99,6 +100,7 @@ public class ConsoleView
             CentrarTexto(columna, out int l, ancho - 1, false);
             Console.Write("".PadRight(ancho - 1 - l));
         }
+        Console.Write("|");
         Console.Write("\n");
         DibujarLinea();
     }
@@ -123,6 +125,9 @@ public class ConsoleView
             CentrarTexto(vehiculo.GetKmPorLitro().ToString(), out l, ancho - 1, false);
             Console.Write("".PadRight(ancho - 1 - l));
             Console.Write("|");
+            CentrarTexto(vehiculo.GetKwhBase().ToString(), out l, ancho - 1, false);
+            Console.Write("".PadRight(ancho - 1 - l));
+            Console.Write("|");
             CentrarTexto(vehiculo.GetAnio().ToString(), out l, ancho - 1, false);
             Console.Write("".PadRight(ancho - 1 - l));
             Console.Write("|");
@@ -131,6 +136,9 @@ public class ConsoleView
             Console.Write("|");
             CentrarTexto(vehiculo.GetKmARecorrer().ToString(), out l, ancho - 1, false);
             Console.Write("".PadRight(ancho - 1 - l));
+            Console.Write("|");
+            Console.Write("\n");
+
         }
     }
 }
