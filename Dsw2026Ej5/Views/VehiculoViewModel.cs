@@ -16,6 +16,7 @@ public class VehiculoViewModel
     private int anio;
     private double litrosExtra;
     private double kmARecorrer;
+    private double kwhBase;
 
     public VehiculoViewModel(Vehiculo vehiculo)
     {
@@ -27,8 +28,10 @@ public class VehiculoViewModel
         this.capacidadCarga = vehiculo.GetCapacidadCarga();
         this.anio = vehiculo.GetAnio();
         this.kmPorLitro = vehiculo is VehiculoCombustible combustible ? combustible.GetKilometrosPorLitro() : 0;
+        this.kwhBase = vehiculo is VehiculoElectrico electrico ? electrico.GetKwhBase() : 0;
         this.litrosExtra = vehiculo is VehiculoCombustible combustible1 ? combustible1.GetLitrosExtra() : 0;
         this.kmARecorrer = 100;
+
     }
 
     public string GetPatente()
@@ -59,6 +62,11 @@ public class VehiculoViewModel
     public double GetKmPorLitro()
     {
         return kmPorLitro;
+    }
+
+    public double GetKwhBase()
+    {
+        return kwhBase;
     }
 
     public int GetAnio()
